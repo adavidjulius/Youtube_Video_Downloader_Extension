@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "YT Downloader",
+  "version": "4.0",
+  "description": "Download YouTube videos & playlists — parallel, resume, network-resilient",
+  "permissions": ["activeTab","scripting","storage","tabs"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "http://127.0.0.1:9876/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "images/icon16.png",
+      "48":  "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["*://*.youtube.com/watch*","*://*.youtube.com/shorts/*","*://*.youtube.com/playlist*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "icons": {
+    "16":  "images/icon16.png",
+    "48":  "images/icon48.png",
+    "128": "images/icon128.png"
+  }
+}
